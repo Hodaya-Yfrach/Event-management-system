@@ -1,0 +1,68 @@
+<div class="add-event-page luxury-theme">
+  <div class="luxury-card shadow-lg">
+    <h1 class="gold-text main-title">יצירת אירוע יוקרתי חדש</h1>
+
+    <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+      
+      <div class="form-section">
+        <div class="input-group">
+          <label>שם האירוע</label>
+          <input type="text" formControlName="title" class="luxury-input" placeholder="לדוגמה: חתונת הכסף">
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label>תקציב כולל (₪)</label>
+            <input type="number" formControlName="totalBudget" class="luxury-input" placeholder="0">
+          </div>
+          <div class="col">
+            <label>תאריך יעד</label>
+            <input type="date" formControlName="date" class="luxury-input">
+          </div>
+        </div>
+      </div>
+
+      <hr class="gold-divider">
+
+      <div class="category-section">
+        <h3 class="gold-text">חלוקת תקציב לפי קטגוריות</h3>
+        <p class="subtitle">הוסף את הספקים המתוכננים (אופציונלי)</p>
+        
+        <p style="color: #aaa; font-size: 0.9rem; margin-bottom: 10px;">
+          נוצל לחלוקה: ₪{{ getTotalCategoriesSum() }} מתוך ₪{{ eventForm.value.totalBudget || 0 }}
+        </p>
+
+        <div class="category-form-inline">
+          <input #catName type="text" placeholder="שם קטגוריה" class="luxury-input-sm">
+          <input #catBud type="number" placeholder="תקציב" class="luxury-input-sm">
+          <button type="button" class="btn-add-circle" (click)="addCategory(catName, catBud)">+</button>
+        </div>
+
+        <div class="tags-wrapper">
+          @for (cat of tempCategories(); track $index) {
+            <div class="luxury-tag">
+              <span class="tag-text">{{cat.name}}: ₪{{cat.budget}}</span>
+              <button type="button" class="btn-tag-remove" (click)="removeCategory($index)">×</button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-footer">
+        @if (eventForm.invalid) {
+          <small class="error-msg">* יש למלא שם, תאריך ותקציב מעל 0</small>
+        }
+        
+        <div class="button-group">
+          <button type="button" class="btn-outline" (click)="router.navigate(['/dashboard'])">חזרה</button>
+          <button type="submit" 
+                  class="btn-gold-submit" 
+                  [disabled]="eventForm.invalid">
+            שמור אירוע ומשיך
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

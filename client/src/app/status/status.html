@@ -1,0 +1,72 @@
+<div class="status-page luxury-theme">
+  <div class="status-container">
+    
+    <header class="status-header">
+      <h1 class="gold-text">מרכז בקרה פיננסי</h1>
+      <p>סטטוס תקציב וניתוח הוצאות</p>
+    </header>
+
+    <div class="event-selector-bar">
+      <button class="selector-btn" [class.active]="selectedEventId() === null" (click)="selectEvent(null)">🏠 סיכום כללי</button>
+      @for (ev of events(); track ev._id) {
+        <button class="selector-btn" [class.active]="selectedEventId() === ev._id" (click)="selectEvent(ev._id!)">📅 {{ ev.title }}</button>
+      }
+    </div>
+
+    @if (events().length > 0) {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="label">תקציב כולל</span>
+          <span class="value gold-text">₪{{ totalBudget() | number }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">הוצאות</span>
+          <span class="value" style="color: #ff4d4d;">₪{{ totalSpent() | number }}</span>
+        </div>
+        <div class="stat-card">
+          <span class="label">יתרה</span>
+          <span class="value" style="color: #2ecc71;">₪{{ totalRemaining() | number }}</span>
+        </div>
+      </div>
+
+      <div class="charts-section">
+        <div class="chart-box">
+          <h3>{{ displayTitle() }}</h3>
+          <div class="donut-chart" 
+               [style.background]="'conic-gradient(rgb(' + getRGB() + ') ' + spentPercent() + '%, rgba(255,255,255,0.05) 0)'">
+            <div class="inner-circle">
+              <span class="percent-text" [style.color]="'rgb(' + getRGB() + ')'">{{ spentPercent() }}%</span>
+              <span class="sub-text">מנוצל</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-list">
+          <h3 style="color: #d4af37;">פירוט לפי קטגוריה</h3>
+          
+          @if (currentEvent()) {
+            @for (item of currentEvent().categoryBudgets | keyvalue; track item.key) {
+              @let data = getCatData(item.key);
+              <div class="flow-item">
+                <div class="flow-info">
+                  <span class="cat-name">{{ item.key }}</span>
+                  <span class="stats-label" style="color: #2ecc71 !important; font-weight: bold;">
+                    נוצל {{ data.spent | number }} מתוך {{ data.target | number }}
+                  </span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" 
+                       [style.width.%]="data.percent" 
+                       [style.backgroundColor]="data.color">
+                  </div>
+                </div>
+              </div>
+            }
+          } @else {
+            <p style="text-align: center; color: #888;">בחר אירוע כדי לראות פירוט קטגוריות</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

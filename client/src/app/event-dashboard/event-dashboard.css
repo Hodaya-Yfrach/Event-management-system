@@ -1,0 +1,128 @@
+/* פריסת גריד - אחד ליד השני */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  direction: rtl;
+}
+
+/* כרטיס אירוע */
+.event-card {
+  background: #1e1e1e;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  padding: 20px;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+.event-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+
+/* --- המודלים (חלונות קופצים) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85); /* רקע כהה שקוף */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* מעל הכל */
+  backdrop-filter: blur(5px);
+}
+
+.modal-card {
+  background: #1a1a1a;
+  border: 2px solid #d4af37;
+  border-radius: 15px;
+  width: 450px;
+  max-width: 90%;
+  padding: 25px;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  direction: rtl;
+}
+
+.wide-modal { width: 800px; }
+
+/* טפסים בתוך מודל */
+.luxury-input {
+  width: 100%;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: white;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.btn-gold-submit {
+  background: linear-gradient(45deg, #b8860b, #d4af37);
+  color: black;
+  border: none;
+  width: 100%;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+/* סרגל ניווט */
+.luxury-navbar {
+  background: #121212;
+  border-bottom: 2px solid #d4af37;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+.nav-links a {
+  color: #888;
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: bold;
+}
+.active-link { color: #d4af37 !important; }
+
+/* עיצוב הדפסה */
+@media print {
+  .no-print { display: none !important; }
+  .only-print { display: block !important; }
+  body { background: white; color: black; }
+  .modal-overlay { position: absolute; background: white; }
+  .luxury-table { color: black !important; width: 100%; border-collapse: collapse; }
+  .luxury-table th, td { border: 1px solid #ddd; padding: 10px; text-align: right; }
+}
+.only-print { display: none; }
+
+.btn-icon.delete {
+    cursor: pointer; /* הופך את הסמן לאצבע */
+}
+
+/* מומלץ להוסיף גם אפקט קטן במעבר עכבר כדי שהמשתמש יבין שזה לחיץ */
+.btn-icon.delete:hover {
+    filter: brightness(1.2); /* הופך את האייקון לקצת יותר בהיר */
+    transform: scale(1.1);   /* מגדיל מעט את האייקון */
+}
+.btn-icon
+{
+  margin: 10px;
+  border-color: #d4af37;
+}
+.btn-icon:hover
+{
+    cursor: pointer; /* הופך את הסמן לאצבע */
+    filter: brightness(1.2);
+    transform: scale(1.1);
+}

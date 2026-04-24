@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@angular/cli": "^21.1.0",
+    "@angular/common": "^21.1.0",
+    "@angular/compiler": "^21.1.0",
+    "@angular/core": "^21.1.0",
+    "@angular/forms": "^21.1.0",
+    "@angular/platform-browser": "^21.1.0",
+    "@angular/platform-browser-dynamic": "^21.1.0",
+    "@angular/router": "^21.1.0",
+    "@google/generative-ai": "^0.24.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.1.0",
+    "@angular/ssr": "^21.1.0",
+    "@types/node": "^25.0.8"
+  }
+}

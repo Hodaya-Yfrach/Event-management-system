@@ -1,0 +1,33 @@
+<div class="chat-wrapper">
+  
+  <div class="chat-window" *ngIf="isOpen()">
+    <div class="chat-header">
+      <span>עוזר אישי AI</span>
+      <button class="close-btn" (click)="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-body">
+      <div *ngFor="let msg of chatHistory" class="message" [ngClass]="msg.role">
+        {{ msg.text }}
+      </div>
+      <div *ngIf="isLoading()" class="message model" style="font-style: italic; opacity: 0.7;">
+        מעבד נתונים...
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <input 
+        [(ngModel)]="userInput" 
+        (keyup.enter)="sendMessage()" 
+        placeholder="שאל אותי משהו..."
+        [disabled]="isLoading()">
+      <button class="send-btn" (click)="sendMessage()" [disabled]="isLoading()">שלח</button>
+    </div>
+  </div>
+
+  <button class="chat-toggle-btn" (click)="toggleChat()">
+    <span *ngIf="!isOpen()">AI</span>
+    <span *ngIf="isOpen()">✕</span>
+  </button>
+
+</div>

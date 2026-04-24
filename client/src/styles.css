@@ -1,0 +1,55 @@
+:root {
+  --gold: #d4af37;
+  --dark-bg: #121212;
+  --card-bg: #1e1e1e;
+  --text-white: #ffffff;
+  --text-muted: #b0b0b0;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  direction: rtl;
+}
+
+.luxury-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.luxury-input {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.luxury-input:focus {
+  border-color: var(--gold);
+  outline: none;
+}
+
+.btn-gold-full {
+  background: linear-gradient(45deg, #b8860b, #d4af37);
+  color: black;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  width: 100%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-gold-full:hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
